@@ -1,0 +1,913 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>100 Days of Us ✦</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #352038;
+      --cream: #fff8ed;
+      --pink: #ffb2c6;
+      --hot: #df4d75;
+      --yellow: #ffdb74;
+      --blue: #b8e3f4;
+      --mint: #bce9d4;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: Nunito, sans-serif;
+      background: #611831;
+      overflow-x: hidden;
+    }
+
+    .sky {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 10% 15%, #ff8ca8 0 4px, transparent 5px),
+        radial-gradient(circle at 85% 12%, #ffd2a6 0 7px, transparent 8px),
+        radial-gradient(circle at 78% 75%, #f45d7d 0 5px, transparent 6px),
+        linear-gradient(145deg, #4b1024, #8f2347 48%, #d14d6e);
+    }
+
+    main {
+  max-width: 1120px;
+  margin: auto;
+  background: #fffaf5;
+  padding: 0 clamp(18px, 4vw, 38px);
+  color: var(--ink);
+}
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      padding: 25px 0;
+      font: 12px "DM Mono", monospace;
+    }
+
+    .eyebrow {
+      font: 12px "DM Mono", monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin: 0 0 14px;
+      color: #a13b5a;
+    }
+
+    h1, h2, h3 {
+      font-family: "Playfair Display", serif;
+      line-height: 0.95;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(3.6rem, 10vw, 8rem);
+      letter-spacing: -0.07em;
+    }
+
+    h2 {
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      letter-spacing: -0.06em;
+    }
+
+    em {
+      color: var(--hot);
+    }
+
+    .pill {
+      border: 0;
+      background: var(--ink);
+      color: white;
+      border-radius: 999px;
+      padding: 16px 23px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #c99aac;
+      transition: 0.2s;
+    }
+
+    .pill:hover {
+      transform: translateY(-3px);
+    }
+
+    .welcome {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: grid;
+      place-content: center;
+      text-align: center;
+      padding: 25px;
+      background: linear-gradient(145deg, #ffe1e9, #fff2da 55%, #f4c5d2);
+      transition: 0.65s;
+    }
+
+    .welcome.gone {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .bouquet-wrap {
+      position: relative;
+      width: min(410px, 88vw);
+      margin: 0 auto 16px;
+      padding: 17px 16px 47px;
+      background: linear-gradient(135deg, #f5dfc9, #fff8ee 48%, #dcc1a4);
+      clip-path: polygon(7% 0, 93% 0, 100% 88%, 50% 100%, 0 88%);
+      filter: drop-shadow(0 18px 15px #7c294544);
+      animation: sway 3s ease-in-out infinite;
+    }
+
+    .bouquet {
+      width: 100%;
+      height: 230px;
+      display: block;
+      object-fit: cover;
+      object-position: center 42%;
+      border: 5px solid #fff9f1;
+      border-radius: 48% 52% 42% 45%;
+      box-shadow: 0 7px 15px #7e4c5755;
+    }
+
+    .ribbon {
+      position: absolute;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%) rotate(-7deg);
+      width: 62px;
+      height: 48px;
+      background: var(--hot);
+      color: white;
+      border-radius: 55% 45% 55% 45%;
+      display: grid;
+      place-items: center;
+      font: 25px "Playfair Display", serif;
+      box-shadow: 0 3px 0 #9b3153;
+    }
+
+    @keyframes sway {
+      50% {
+        transform: rotate(2deg) translateY(-8px);
+      }
+    }
+
+    .hero {
+      min-height: 650px;
+      display: grid;
+      place-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .intro {
+      font-size: 18px;
+      max-width: 430px;
+      margin: 28px auto;
+      color: #65596d;
+      line-height: 1.5;
+    }
+
+    .orbit {
+      position: absolute;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 27px;
+    }
+
+    .one {
+      background: var(--pink);
+      width: 62px;
+      height: 62px;
+      left: 11%;
+      top: 26%;
+    }
+
+    .two {
+      background: var(--yellow);
+      width: 55px;
+      height: 55px;
+      right: 13%;
+      top: 20%;
+    }
+
+    .three {
+      background: var(--blue);
+      width: 70px;
+      height: 70px;
+      right: 7%;
+      bottom: 25%;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .surprise {
+      padding: 0 0 100px;
+    }
+
+    .letter {
+      max-width: 630px;
+      margin: auto;
+      background: #fffdf8;
+      padding: clamp(27px, 6vw, 55px);
+      border: 2px solid var(--ink);
+      box-shadow: 12px 12px 0 var(--pink);
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    .stamp {
+      font: 10px "DM Mono", monospace;
+    }
+
+    .section {
+      padding: 95px 0;
+      border-top: 2px solid var(--ink);
+    }
+
+    .note {
+      color: #6d6072;
+    }
+
+    .memories {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .memory {
+      min-height: 235px;
+      padding: 18px;
+      border: 2px solid var(--ink);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      color: var(--ink);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .memory:hover {
+      transform: translateY(-6px) rotate(-1deg);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+
+    .memory img {
+      width: calc(100% + 36px);
+      height: 160px;
+      object-fit: contain;
+      object-position: center;
+      margin: -18px -18px 13px;
+      border-bottom: 2px solid var(--ink);
+      background: #fffdf8;
+    }
+
+    .memory span {
+      font: 11px "DM Mono", monospace;
+    }
+
+    .memory b {
+      margin-top: auto;
+      font: 700 23px "Playfair Display", serif;
+    }
+
+    .coral { background: var(--pink); }
+    .yellow { background: var(--yellow); }
+    .blue { background: var(--blue); }
+    .pink { background: #e891ad; }
+
+    .memory-message {
+      min-height: 60px;
+      margin-top: 20px;
+      padding: 16px 20px;
+      background: white;
+      border-left: 5px solid var(--hot);
+      display: flex;
+      align-items: center;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .quiz-card, .meter {
+      padding: 30px;
+      border: 2px solid var(--ink);
+      box-shadow: 9px 9px 0 var(--ink);
+    }
+
+    .quiz-card {
+      background: var(--mint);
+    }
+
+    .question {
+      font: 700 25px "Playfair Display", serif;
+      margin-top: 0;
+    }
+
+    .answer, .date-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      background: #fffdf8;
+      color: var(--ink);
+      padding: 14px 15px;
+      margin: 11px 0;
+      cursor: pointer;
+      font: 800 15px Nunito, sans-serif;
+      transition: 0.18s;
+    }
+
+    .answer:hover, .date-option:hover {
+      background: var(--pink);
+      transform: translateX(5px);
+    }
+
+    .answer.tricked {
+      background: var(--yellow);
+    }
+
+    .result {
+      min-height: 25px;
+      font-weight: 800;
+    }
+
+    .meter {
+      background: var(--yellow);
+      box-shadow: 9px 9px 0 var(--hot);
+    }
+
+    .meter-label {
+      display: flex;
+      justify-content: space-between;
+      font: 11px "DM Mono", monospace;
+    }
+
+    .meter input {
+      width: 100%;
+      margin: 32px 0 12px;
+    }
+
+    .date-card {
+      max-width: 690px;
+      margin: 34px auto 0;
+      padding: clamp(22px, 5vw, 38px);
+      background: #fffdf8;
+      border: 2px solid var(--ink);
+      box-shadow: 10px 10px 0 var(--blue);
+    }
+
+    .progress {
+      font: 11px "DM Mono", monospace;
+      text-transform: uppercase;
+      color: #a13b5a;
+    }
+
+    .date-card h3 {
+      font-size: clamp(1.7rem, 4vw, 2.25rem);
+      margin: 20px 0 24px;
+    }
+
+    .date-result {
+      text-align: center;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    .date-result strong {
+      display: block;
+      font: 700 clamp(2rem, 5vw, 2.9rem) "Playfair Display", serif;
+      color: #a13b5a;
+      margin-bottom: 12px;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .compliment {
+      border: 2px solid var(--ink);
+      background: var(--pink);
+      padding: 16px 22px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 5px 5px 0 var(--ink);
+      margin-top: 28px;
+    }
+
+    .music {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 5;
+      border: 2px solid var(--ink);
+      background: #fffdf8;
+      padding: 11px 15px;
+      border-radius: 999px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .music.playing {
+      background: var(--pink);
+    }
+
+    .confetti {
+      position: fixed;
+      pointer-events: none;
+      inset: 0;
+      z-index: 8;
+    }
+
+    .confetti i {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      animation: fall 1.8s ease-in forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(580deg);
+        opacity: 0;
+      }
+    }
+
+  footer {
+  padding: 22px;
+  text-align: center;
+  background: #681b35;
+  color: #fff4ee;
+  border-top: 2px solid #fff4ee;
+  font: 12px "DM Mono", monospace;
+}
+
+    @media (max-width: 720px) {
+      main {
+        padding: 0 18px;
+      }
+
+      .hero {
+        min-height: 610px;
+      }
+
+      .one {
+        left: 2%;
+        top: 15%;
+      }
+
+      .two {
+        right: 2%;
+        top: 13%;
+      }
+
+      .three {
+        right: 2%;
+        bottom: 15%;
+      }
+
+      .memories {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .memory {
+        min-height: 190px;
+      }
+
+      .memory img {
+        height: 120px;
+      }
+
+      .split {
+        grid-template-columns: 1fr;
+        gap: 38px;
+      }
+
+      .section {
+        padding: 75px 0;
+      }
+
+      .letter {
+        font-size: 16px;
+      }
+
+      .bouquet {
+        height: 180px;
+      }
+
+      .music {
+        right: 12px;
+        bottom: 12px;
+      }
+
+      /* Quiz card text */
+.date-card h3,
+.date-card .progress,
+.date-card .date-result {
+  color: #000000;
+}
+
+/* Letter card text */
+.letter,
+.letter h2,
+.letter p,
+.letter strong,
+.letter .stamp {
+  color: #000000;
+}
+
+/* Force these two areas to black */
+#date-question,
+#progress,
+#date-result,
+.letter,
+.letter h2,
+.letter p,
+.letter strong,
+.letter .stamp {
+  color: #000000 !important;
+}
+
+    }
+  </style>
+</head>
+
+<body>
+  <div class="welcome" id="welcome">
+    <div class="bouquet-wrap">
+      <img class="bouquet"
+        src="https://images.unsplash.com/photo-1759332691850-d31ac842baa6?auto=format&fit=crop&w=900&q=90"
+        alt="Pink rose bouquet">
+      <span class="ribbon">♡</span>
+    </div>
+
+    <p class="eyebrow">a bouquet, just for you</p>
+    <h1>Hi, <em>beautiful.</em></h1>
+    <p>Happy 100 days, my love.</p>
+    <button class="pill" id="enter">unwrap your surprise ♡</button>
+  </div>
+
+  <div class="sky"></div>
+
+  <button class="music" id="music">
+    ♫ <span>play our song</span>
+  </button>
+
+  <!-- ADD YOUR SONG HERE -->
+  <!-- Put your song inside assets folder and name it: our-song.mp3 -->
+  <audio id="song" loop>
+    <source src="assets/our-song.mp3" type="audio/mpeg">
+  </audio>
+
+  <main>
+    <nav>
+      <span>our little universe</span>
+      <span>day 100 ✦</span>
+    </nav>
+
+    <section class="hero">
+      <p class="eyebrow">a very important announcement</p>
+      <h1>100 days of<br><em>you &amp; me.</em></h1>
+      <p class="intro">
+        Somehow, in only one hundred days, you became my favorite place to be.
+      </p>
+      <button class="pill" id="open">open your surprise →</button>
+
+      <div class="orbit one">♡</div>
+      <div class="orbit two">✦</div>
+      <div class="orbit three">☻</div>
+    </section>
+
+    <section class="surprise hidden" id="letter">
+      <div class="letter">
+        <p class="stamp">DELIVERED WITH ALL MY HEART</p>
+        <h2>Hi, my love.</h2>
+        <p>
+          I made you a tiny corner of the internet because you deserve grand
+          gestures, silly surprises, and every soft thing in between.
+        </p>
+        <p>
+          Thank you for making ordinary days brighter. Here’s to the first
+          100—and to all the little adventures still waiting for us.
+        </p>
+        <p>Forever cheering for us,<br><strong>Your Sincerely Pervert Okra Insan</strong> ♡</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">the highlights reel</p>
+      <h2>our tiny <em>museum</em></h2>
+      <p class="note">Tap a card. I saved the best exhibits.</p>
+
+      <div class="memories">
+        <!-- ADD YOUR 8 PICTURES HERE -->
+        <!-- Put these picture names in the assets folder -->
+
+        <button class="memory coral" data-text="US — I enjoy your company more than anything else in the world.">
+          <img src="assets/memory-1.jpeg" alt="Memory 1">
+          <span>01</span><b>the beginning</b>
+        </button>
+
+        <button class="memory yellow" data-text="Being with you is my favorite kind of adventure.">
+          <img src="assets/memory-2.jpeg" alt="Memory 2">
+          <span>02</span><b>our silly laughs</b>
+        </button>
+
+        <button class="memory blue" data-text="Every time I see you, i feel like the luckiest person alive as you are by my side.">
+          <img src="assets/memory-3.jpeg" alt="Memory 3">
+          <span>03</span><b>my favorite face</b>
+        </button>
+
+        <button class="memory pink" data-text="You are the best plot twist that i ever experienced and want to experience it for the rest of my life">
+          <img src="assets/memory-4.jpeg" alt="Memory 4">
+          <span>04</span><b>you, always</b>
+        </button>
+
+        <button class="memory yellow" data-text="Even while being sick you look the prettiest and pyaariest person to me.">
+          <img src="assets/memory-5.jpeg" alt="Memory 5">
+          <span>05</span><b>one sweet day</b>
+        </button>
+
+        <button class="memory blue" data-text="Every little and silly things about you i love them all even your flaws i love them without any hesitation.">
+          <img src="assets/memory-6.jpeg" alt="Memory 6">
+          <span>06</span><b>little things</b>
+        </button>
+
+        <button class="memory coral" data-text="Every silly things you do i love and enjoy them and want to see it again and again.">
+          <img src="assets/memory-7.jpeg" alt="Memory 7">
+          <span>07</span><b>worth replaying</b>
+        </button>
+
+        <button class="memory pink" data-text="And lastly i just love to tease you alot I LOVE YOU LOTS BABY YOU ARE MY EVERYTHING.">
+          <img src="assets/memory-8.jpeg" alt="Memory 8">
+          <span>08</span><b>to be continued</b>
+        </button>
+      </div>
+
+      <div class="memory-message" id="memory-message">
+        Choose an exhibit above ✦
+      </div>
+    </section>
+
+    <section class="section split">
+      <div>
+        <p class="eyebrow">a very serious quiz</p>
+        <h2>how well do you<br><em>know us?</em></h2>
+      </div>
+
+      <div class="quiz-card">
+        <p class="question">Who makes my days better just by existing?</p>
+        <button class="answer" data-correct="false">a) probably a celebrity</button>
+        <button class="answer" data-correct="true">b) you, obviously</button>
+        <button class="answer" data-correct="false">c) my phone charger</button>
+        <p class="result" id="quick-result"></p>
+      </div>
+    </section>
+
+    <section class="section split">
+      <div>
+        <p class="eyebrow">highly scientific research</p>
+        <h2>our love<br><em>meter</em></h2>
+        <p class="note">Drag the slider to measure exactly how much I adore you.</p>
+      </div>
+
+      <div class="meter">
+        <div class="meter-label">
+          <span>very much</span>
+          <span>unreasonably much</span>
+        </div>
+        <input id="meter" type="range" min="0" max="100" value="15">
+        <p id="meter-result">Loading feelings… 15%</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">your official relationship report</p>
+      <h2>what kind of<br><em>date are we?</em></h2>
+      <p class="note">Fifteen totally serious questions. Choose with your heart.</p>
+
+      <div class="date-card">
+        <p class="progress" id="progress"></p>
+        <h3 id="date-question"></h3>
+        <div id="date-options"></div>
+        <div class="date-result hidden" id="date-result"></div>
+      </div>
+    </section>
+
+    <section class="section center">
+      <p class="eyebrow">press for emergency happiness</p>
+      <h2>a tiny <em>compliment</em><br>machine</h2>
+      <button class="compliment" id="compliment">give me a compliment ♡</button>
+      <p id="compliment-text">I have one waiting for you.</p>
+    </section>
+  </main>
+
+  <footer>made with a ridiculous amount of love ♡</footer>
+  <div class="confetti" id="confetti"></div>
+
+  <script>
+    const song = document.querySelector("#song");
+    const music = document.querySelector("#music");
+
+    document.querySelector("#enter").onclick = () => {
+      document.querySelector("#welcome").classList.add("gone");
+
+      song.play().then(() => {
+        music.classList.add("playing");
+        music.querySelector("span").textContent = "our song is playing";
+      }).catch(() => {});
+    };
+
+    music.onclick = async () => {
+      if (song.paused) {
+        try {
+          await song.play();
+          music.classList.add("playing");
+          music.querySelector("span").textContent = "our song is playing";
+        } catch {
+          music.querySelector("span").textContent = "add our-song.mp3";
+        }
+      } else {
+        song.pause();
+        music.classList.remove("playing");
+        music.querySelector("span").textContent = "play our song";
+      }
+    };
+
+    document.querySelector("#open").onclick = () => {
+      const letter = document.querySelector("#letter");
+      letter.classList.remove("hidden");
+      letter.scrollIntoView({ behavior: "smooth" });
+    };
+
+    document.querySelectorAll(".memory").forEach((card) => {
+      card.onclick = () => {
+        document.querySelector("#memory-message").textContent = card.dataset.text;
+      };
+    });
+
+    document.querySelectorAll(".memory img").forEach((image) => {
+      image.onerror = () => image.remove();
+    });
+
+    document.querySelectorAll(".answer").forEach((answer) => {
+      answer.onclick = () => {
+        const quickResult = document.querySelector("#quick-result");
+
+        if (answer.dataset.correct === "true") {
+          quickResult.textContent = "Correct! You win one million kisses ♡";
+          celebrate();
+        } else {
+          answer.textContent = "b) you, obviously ♡";
+          answer.dataset.correct = "true";
+          answer.classList.add("tricked");
+          quickResult.textContent = "Hmm… that answer corrected itself. Try it again!";
+        }
+      };
+    });
+
+    document.querySelector("#meter").oninput = (event) => {
+      const number = event.target.value;
+
+      document.querySelector("#meter-result").textContent =
+        number < 55
+          ? `Definitely a lot… ${number}%`
+          : number < 90
+          ? `This is getting serious… ${number}%`
+          : `Official result: absolutely, ridiculously in love ♡ ${number}%`;
+
+      if (number > 92) celebrate();
+    };
+
+    const questions = [
+      ["Our perfect date begins with…", "finding a cute café", "getting lost on purpose", "a snack run", "staying in, absolutely"],
+      ["The most important date-night ingredient is…", "a perfect playlist", "laughing until it hurts", "taking too many photos", "holding hands"],
+      ["At the end of the day, we should…", "watch the sunset", "get dessert", "talk for hours", "do all of the above"],
+      ["Our shared superpower is…", "making boring things fun", "finding the best food", "sending silly texts", "being cute together"],
+      ["If our love was a movie, it would be…", "a rom-com", "a cozy indie film", "an adventure", "all of them somehow"],
+      ["A perfect surprise from me is…", "your favorite snack", "a handwritten note", "a spontaneous date", "a very long hug"],
+      ["When we disagree, the best fix is…", "talk it out", "a snack break", "a hug first", "all three please"],
+      ["Our unofficial couple song should feel…", "soft and dreamy", "loud and happy", "nostalgic", "like us"],
+      ["The thing I want more of with you is…", "little adventures", "slow mornings", "inside jokes", "every single thing"],
+      ["If we had a pet together, it would be…", "a sleepy cat", "a goofy dog", "a tiny hamster", "whatever is cutest"],
+      ["Our perfect photo would be…", "a candid laugh", "a sunset selfie", "a blurry silly one", "all of the above"],
+      ["When I miss you, I usually want to…", "hear your voice", "see your face", "send a random message", "teleport to you"],
+      ["The best thing about us is…", "how safe it feels", "how much we laugh", "how we understand each other", "yes"],
+      ["For our next 100 days, we need…", "more dates", "more photos", "more hugs", "more us"],
+      ["Final question: who is my favorite person?", "a celebrity", "my phone charger", "you, obviously", "this is a trick question"]
+    ];
+
+    let step = 0;
+    let score = 0;
+
+    function showQuestion() {
+      const question = questions[step];
+
+      document.querySelector("#progress").textContent =
+        `question ${step + 1} of ${questions.length}`;
+
+      document.querySelector("#date-question").textContent = question[0];
+
+      const options = document.querySelector("#date-options");
+      options.innerHTML = "";
+
+      question.slice(1).forEach((text, index) => {
+        const button = document.createElement("button");
+
+        button.className = "date-option";
+        button.textContent = text;
+
+        button.onclick = () => {
+          score += [2, 3, 1, 4][index];
+          step++;
+
+          if (step < questions.length) {
+            showQuestion();
+          } else {
+            showResult();
+          }
+        };
+
+        options.append(button);
+      });
+    }
+
+    function showResult() {
+      document.querySelector("#progress").classList.add("hidden");
+      document.querySelector("#date-question").classList.add("hidden");
+      document.querySelector("#date-options").classList.add("hidden");
+
+      const result = document.querySelector("#date-result");
+      result.classList.remove("hidden");
+
+      const title =
+        score >= 45
+          ? "Soulmate Sleepover Energy ♡"
+          : score >= 33
+          ? "Rom-Com Main Characters ✦"
+          : "Cute Chaos Couple ☻";
+
+      result.innerHTML =
+        `<strong>${title}</strong>` +
+        "Your ideal date is anything where we get to be together. Science has spoken.";
+
+      celebrate();
+    }
+
+    showQuestion();
+
+    const compliments = [
+      "You make everything feel more fun.",
+      "You are my favorite notification.",
+      "You are cute. This is not up for debate.",
+      "Being loved by you is one of my favorite things.",
+      "You make my heart do the happiest little dance."
+    ];
+
+    document.querySelector("#compliment").onclick = () => {
+      document.querySelector("#compliment-text").textContent =
+        compliments[Math.floor(Math.random() * compliments.length)];
+    };
+
+    function celebrate() {
+      const box = document.querySelector("#confetti");
+
+      for (let i = 0; i < 28; i++) {
+        const bit = document.createElement("i");
+
+        bit.style.left = Math.random() * 100 + "vw";
+        bit.style.top = (-5 - Math.random() * 15) + "px";
+        bit.style.background =
+          ["#ffb3c8", "#ffd96a", "#b8e3f4", "#bce9d4"][i % 4];
+        bit.style.animationDelay = Math.random() * 0.3 + "s";
+
+        box.append(bit);
+
+        setTimeout(() => bit.remove(), 2200);
+      }
+    }
+  </script>
+</body>
+</html>
